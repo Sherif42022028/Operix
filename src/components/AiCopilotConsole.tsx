@@ -20,7 +20,7 @@ interface StructuredResultRecord {
 }
 
 export const AiCopilotConsole: React.FC<AiCopilotConsoleProps> = ({ currentAgency }) => {
-  const [question, setQuestion] = useState("ما هي المشاريع المتأخرة وإجمالي ميزانيتها؟");
+  const [question, setQuestion] = useState("Which projects are currently delayed and what is their budget?");
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [sqlQuery, setSqlQuery] = useState<string | null>(null);
@@ -54,7 +54,7 @@ export const AiCopilotConsole: React.FC<AiCopilotConsoleProps> = ({ currentAgenc
 
       setSqlQuery(sql);
       setRecords(mockRows);
-      setSummaryText(`تم استرجاع ${mockRows.length} سجل بنجاح لقاعدة بيانات Neon PostgreSQL مع تفعيل عزل الوكالة (${currentAgency.name}).`);
+      setSummaryText(`Retrieved ${mockRows.length} record(s) from Neon PostgreSQL scoped by tenant '${currentAgency.name}'.`);
     } finally {
       setLoading(false);
     }
@@ -69,126 +69,113 @@ export const AiCopilotConsole: React.FC<AiCopilotConsoleProps> = ({ currentAgenc
   };
 
   return (
-    <div className="saas-card p-6 mb-8">
-      {/* Header */}
+    <div className="saas-card p-5 mb-6">
+      {/* Console Header */}
       <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-300">
-            <Terminal className="w-4 h-4 opacity-80" />
-          </div>
-          <div>
-            <h3 className="text-sm font-semibold text-zinc-100 tracking-tight">مساعد الـ AI Copilot والتحويل النصي (Vanna Text-to-SQL)</h3>
-            <p className="text-xs text-zinc-400 font-light mt-0.5">طرح استعلامات باللغة الطبيعية وتحويلها الفوري لاستعلامات محصنة</p>
-          </div>
+        <div className="flex items-center gap-2.5">
+          <Terminal className="w-4 h-4 text-zinc-400 opacity-80" />
+          <h3 className="text-xs font-semibold text-zinc-100 tracking-tight">AI Copilot (Vanna Text-to-SQL Engine)</h3>
         </div>
-        <div className="flex items-center gap-2 bg-[#09090b] border border-white/[0.08] px-3 py-1 rounded-md font-mono text-xs text-emerald-400">
-          <ShieldCheck className="w-3.5 h-3.5" />
+        <div className="flex items-center gap-1.5 bg-[#09090b] border border-white/[0.08] px-2.5 py-0.5 rounded font-mono text-[11px] text-emerald-400">
+          <ShieldCheck className="w-3 h-3 text-emerald-400" />
           <span>Tenant Scoped</span>
         </div>
       </div>
 
-      {/* Input Field */}
-      <div className="relative mb-6">
+      {/* Query Bar */}
+      <div className="relative mb-4">
         <input
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder="اطرح سؤالاً عن قاعدة البيانات..."
-          className="w-full bg-[#09090b] text-xs text-zinc-200 border border-white/[0.08] rounded-xl px-4 py-3 outline-none focus:border-zinc-500 transition-all font-sans pl-28"
+          placeholder="Ask a natural language query..."
+          className="w-full bg-[#09090b] text-xs text-zinc-200 border border-white/[0.08] rounded-md px-3.5 py-2.5 outline-none focus:border-zinc-600 transition-colors font-sans pr-24"
         />
         <button
           onClick={handleQuery}
           disabled={loading}
-          className="absolute left-2 top-1.5 bg-white text-black hover:bg-zinc-200 px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all disabled:opacity-50 shadow-sm"
+          className="absolute right-1.5 top-1 bg-white text-black hover:bg-zinc-200 px-3 py-1 rounded text-xs font-medium flex items-center gap-1 transition-colors disabled:opacity-50 shadow-sm"
         >
-          <span>{loading ? "جاري الاستعلام..." : "تنفيذ الاستعلام"}</span>
-          <CornerDownLeft className="w-3.5 h-3.5 opacity-60" />
+          <span>{loading ? "Running..." : "Execute"}</span>
+          <CornerDownLeft className="w-3 h-3 opacity-60" />
         </button>
       </div>
 
-      {/* Structured Output Card (No Raw JSON) */}
+      {/* Structured Output (No Raw JSON) */}
       {records && (
-        <div className="space-y-4 pt-2 border-t border-white/[0.06]">
-          {/* Natural Language Summary Banner */}
+        <div className="space-y-3 pt-2 border-t border-white/[0.06]">
           {summaryText && (
-            <div className="flex items-center justify-between bg-[#09090b] border border-white/[0.06] rounded-lg p-3 text-xs text-zinc-300 font-sans">
-              <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <div className="flex items-center justify-between bg-[#09090b] border border-white/[0.06] rounded p-2.5 text-xs text-zinc-300 font-sans">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>{summaryText}</span>
               </div>
-              <span className="text-[10px] font-mono text-zinc-500">Neon DB Live Query</span>
+              <span className="text-[10px] font-mono text-zinc-500">Live DB Response</span>
             </div>
           )}
 
-          {/* Clean SQL Syntax Block */}
           {sqlQuery && (
-            <div className="bg-[#09090b] border border-white/[0.06] rounded-lg p-3 space-y-2">
-              <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
-                <span>استعلام SQL المولد البرمجي (Vanna Engine):</span>
+            <div className="bg-[#09090b] border border-white/[0.06] rounded p-2.5 space-y-1.5">
+              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400">
+                <span>GENERATED SQL QUERY</span>
                 <button
                   onClick={copySql}
                   className="text-zinc-500 hover:text-zinc-300 flex items-center gap-1 text-[10px] font-mono transition-colors"
                 >
                   <Copy className="w-3 h-3" />
-                  <span>{copied ? "تم النسخ!" : "نسخ الكود"}</span>
+                  <span>{copied ? "Copied" : "Copy SQL"}</span>
                 </button>
               </div>
-              <div className="bg-black/60 p-2.5 rounded border border-white/[0.04] text-emerald-400 font-mono text-xs ltr text-left dir-ltr overflow-x-auto">
+              <div className="bg-black/60 p-2 rounded text-emerald-400 font-mono text-[11px] overflow-x-auto">
                 <code>{sqlQuery}</code>
               </div>
             </div>
           )}
 
-          {/* Structured Output Table (Structured UI - Replaces JSON) */}
-          <div className="bg-[#09090b] border border-white/[0.06] rounded-lg overflow-hidden">
-            <div className="flex items-center justify-between p-3 border-b border-white/[0.06]">
+          {/* Structured Table */}
+          <div className="bg-[#09090b] border border-white/[0.06] rounded overflow-hidden">
+            <div className="flex items-center justify-between p-2.5 border-b border-white/[0.06]">
               <div className="flex items-center gap-2 text-xs font-medium text-zinc-200">
                 <Database className="w-3.5 h-3.5 text-blue-400" />
-                <span>جدول النتائج المسترجعة ({records.length} سجل)</span>
+                <span>Retrieved Query Records ({records.length})</span>
               </div>
             </div>
 
-            <table className="w-full text-right text-xs">
+            <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-white/[0.02] border-b border-white/[0.06] text-[11px] font-mono text-zinc-400 uppercase tracking-wider">
-                  <th className="p-3">اسم المشروع / العنصر</th>
-                  <th className="p-3">الميزانية / المبلغ</th>
-                  <th className="p-3">الحالة البرمجية</th>
-                  <th className="p-3 text-left dir-ltr font-mono">معرف السجل (UUID)</th>
+                <tr className="bg-white/[0.02] border-b border-white/[0.06] text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
+                  <th className="p-2.5 font-normal">Item / Project</th>
+                  <th className="p-2.5 font-normal">Budget / Amount</th>
+                  <th className="p-2.5 font-normal">Status</th>
+                  <th className="p-2.5 font-normal font-mono">Record UUID</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.04]">
                 {records.map((rec, i) => {
-                  const nameVal = rec.name || rec.project_name || "عنصر غير معنون";
+                  const nameVal = rec.name || rec.project_name || "Unnamed Record";
                   const budgetVal = rec.budget || rec.amount || 0;
                   const statusVal = (rec.status || rec.invoice_status || "ACTIVE") as string;
                   const isDelayed = statusVal === "DELAYED";
 
                   return (
                     <tr key={i} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="p-3 font-medium text-zinc-100">{String(nameVal)}</td>
-                      <td className="p-3 font-mono text-zinc-200 font-semibold">
+                      <td className="p-2.5 font-medium text-zinc-200">{String(nameVal)}</td>
+                      <td className="p-2.5 font-mono text-zinc-200 font-semibold">
                         ${Number(budgetVal).toLocaleString("en-US", { minimumFractionDigits: 2 })}
                       </td>
-                      <td className="p-3">
+                      <td className="p-2.5">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium ${
+                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium ${
                             isDelayed
                               ? "bg-red-500/10 text-red-400 border border-red-500/20"
                               : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
                           }`}
                         >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              isDelayed ? "bg-red-400" : "bg-emerald-400"
-                            }`}
-                          />
+                          <span className={`w-1 h-1 rounded-full ${isDelayed ? "bg-red-400" : "bg-emerald-400"}`} />
                           {statusVal}
                         </span>
                       </td>
-                      <td className="p-3 font-mono text-[10px] text-zinc-500 text-left dir-ltr">
-                        {String(rec.id || "N/A")}
-                      </td>
+                      <td className="p-2.5 font-mono text-[10px] text-zinc-500">{String(rec.id || "N/A")}</td>
                     </tr>
                   );
                 })}

@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const ibmPlexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-ibm-plex-arabic",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Agency OS | نظام تشغيل الوكالات الذكي",
-  description: "منصة SaaS متكاملة متعددة المستأجرين للوكالات تدعم AI Copilot, Text-to-SQL, CrewAI, و RAG",
+  title: "Agency OS | Command Center",
+  description: "Enterprise multi-tenant SaaS operating system powered by Vanna.ai, LlamaIndex, and CrewAI",
 };
 
 export default function RootLayout({
@@ -19,8 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={`${ibmPlexArabic.variable} dark`}>
-      <body className="bg-[#09090b] text-white min-h-screen antialiased selection:bg-[#D4AF37]/30 selection:text-[#D4AF37]">
+    <html lang="en" dir="ltr" className={`${geistSans.variable} ${geistMono.variable} dark`}>
+      <body className="bg-[#09090b] text-zinc-100 min-h-screen antialiased font-sans selection:bg-zinc-800 selection:text-zinc-100">
         {children}
       </body>
     </html>

@@ -30,12 +30,12 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState("dashboard");
 
   const handleNewProposal = () => {
-    alert(`✨ [عرض سعر جديد] تم فتح مسودة عرض سعر للوكالة ${currentAgency.name}`);
+    alert(`✨ Opened new proposal draft for ${currentAgency.name}`);
   };
 
   return (
     <div className="flex min-h-screen bg-[#09090b] selection:bg-zinc-800 selection:text-zinc-100 font-sans">
-      {/* 1. Executive Sidebar */}
+      {/* 1. Left Sidebar Navigation */}
       <Sidebar
         currentAgency={currentAgency}
         agencies={mockAgencies}
@@ -44,22 +44,22 @@ export default function Home() {
         setActiveTab={setActiveTab}
       />
 
-      {/* Main Container */}
-      <main className="flex-1 mr-64 p-8 max-w-7xl mx-auto w-full space-y-8">
-        {/* 2. Top CommandBar */}
+      {/* Main Content */}
+      <main className="flex-1 ml-56 p-6 max-w-7xl mx-auto w-full space-y-6">
+        {/* 2. Command Center Header */}
         <CommandBar currentAgency={currentAgency} onNewProposal={handleNewProposal} />
 
-        {/* 3. Generous Whitespace Dashboard Stats */}
+        {/* 3. Dashboard KPI Metrics */}
         <DashboardStats currentAgency={currentAgency} />
 
-        {/* 4. Structured UI AI Copilot Console (Zero Raw JSON) */}
+        {/* 4. English AI Copilot Console */}
         <AiCopilotConsole currentAgency={currentAgency} />
 
-        {/* 5. Executive CRM Sales Pipeline */}
+        {/* 5. CRM Sales Pipeline */}
         <CrmPipeline currentAgency={currentAgency} />
 
         {/* 6. Projects & CrewAI Agents Split Grid */}
-        <div className="grid grid-cols-3 gap-8">
+        <div className="grid grid-cols-3 gap-6">
           <div className="col-span-2">
             <ProjectsTable currentAgency={currentAgency} />
           </div>

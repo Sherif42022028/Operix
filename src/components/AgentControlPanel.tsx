@@ -16,9 +16,9 @@ export const AgentControlPanel: React.FC<AgentControlPanelProps> = ({ currentAge
     try {
       const res = await fetch(`http://localhost:8000/api/v1/agents/pm-alert?agency_id=${currentAgency.id}`);
       const data = await res.json();
-      setPmLogs(`[AI PM Alert]: Task overrun detected on 'Acme Website Redesign'. Recommended action: ${data.alerts_generated[0]?.recommended_action}`);
+      setPmLogs(`[AI PM Alert]: Risk identified in 'Acme Redesign'. Recommended action: ${data.alerts_generated[0]?.recommended_action}`);
     } catch {
-      setPmLogs(`[AI PM Agent]: Task overrun detected on 'Acme Redesign' (+6h over estimate). Recommended extension: +5 days alignment.`);
+      setPmLogs(`[AI PM Agent]: Risk detected in 'Acme Redesign' (+6h overrun). Recommended extension: +5d alignment.`);
     }
   };
 
@@ -38,59 +38,54 @@ export const AgentControlPanel: React.FC<AgentControlPanelProps> = ({ currentAge
       const data = await res.json();
       setSalesProposal(data.generated_proposal_markdown);
     } catch {
-      setSalesProposal(`[AI Proposal Agent]: Custom Scope & Proposal prepared for Dunder Mifflin ($50,000 USD on SCALE Tier).`);
+      setSalesProposal(`[AI Proposal Agent]: Custom Scope prepared for Dunder Mifflin ($50,000 USD on SCALE Tier).`);
     }
   };
 
   return (
-    <div className="saas-card p-6">
-      <div className="flex items-center gap-3 mb-5 pb-4 border-b border-white/[0.06]">
-        <div className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-300">
-          <Bot className="w-4 h-4 opacity-80" />
-        </div>
-        <div>
-          <h3 className="text-sm font-semibold text-zinc-100 tracking-tight">وكلاء CrewAI المستقلون</h3>
-          <p className="text-xs text-zinc-400 font-light mt-0.5">أتمتة المهام والمخاطر آلياً</p>
-        </div>
+    <div className="saas-card p-5">
+      <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-white/[0.06]">
+        <Bot className="w-4 h-4 text-zinc-400 opacity-80" />
+        <h3 className="text-xs font-semibold text-zinc-100 tracking-tight">Autonomous AI Agents</h3>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         {/* PM Agent Card */}
-        <div className="bg-[#09090b] border border-white/[0.06] rounded-xl p-4 space-y-2.5">
+        <div className="bg-[#09090b] border border-white/[0.06] rounded p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-semibold text-zinc-200">AI Project Manager</span>
+            <span className="font-mono text-xs text-zinc-300">AI Project Manager</span>
             <button
               onClick={runPmAgent}
-              className="bg-white text-black hover:bg-zinc-200 text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all shadow-sm"
+              className="bg-white text-black hover:bg-zinc-200 text-[11px] font-medium px-2.5 py-1 rounded flex items-center gap-1 transition-colors shadow-sm"
             >
-              <Play className="w-3 h-3 fill-current" /> فحص المخاطر
+              <Play className="w-2.5 h-2.5 fill-current" /> Run Audit
             </button>
           </div>
-          <p className="text-xs text-zinc-400 font-light leading-relaxed">رصد تأخير المهام وإصدار التنبيهات الاستباقية</p>
+          <p className="text-xs text-zinc-500 font-normal">Monitors task delays & proactively generates risk alerts</p>
 
           {pmLogs && (
-            <div className="flex items-start gap-2 bg-[#121215] border border-amber-500/20 text-amber-300 p-3 rounded-lg text-xs font-sans leading-relaxed">
-              <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 bg-[#121215] border border-amber-500/20 text-amber-300 p-2.5 rounded text-xs font-sans">
+              <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
               <span>{pmLogs}</span>
             </div>
           )}
         </div>
 
         {/* Sales Agent Card */}
-        <div className="bg-[#09090b] border border-white/[0.06] rounded-xl p-4 space-y-2.5">
+        <div className="bg-[#09090b] border border-white/[0.06] rounded p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-semibold text-zinc-200">AI Sales Proposal Agent</span>
+            <span className="font-mono text-xs text-zinc-300">AI Sales Proposal Agent</span>
             <button
               onClick={runSalesAgent}
-              className="bg-white text-black hover:bg-zinc-200 text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all shadow-sm"
+              className="bg-white text-black hover:bg-zinc-200 text-[11px] font-medium px-2.5 py-1 rounded flex items-center gap-1 transition-colors shadow-sm"
             >
-              <FileText className="w-3 h-3 opacity-70" /> توليد عرض سعر
+              <FileText className="w-2.5 h-2.5 opacity-70" /> Build Proposal
             </button>
           </div>
-          <p className="text-xs text-zinc-400 font-light leading-relaxed">تحليل ميزانيات العملاء وتوليد عروض أسعار تفاعلية</p>
+          <p className="text-xs text-zinc-500 font-normal">Analyzes lead budgets & generates interactive proposals</p>
 
           {salesProposal && (
-            <div className="flex items-start gap-2 bg-[#121215] border border-emerald-500/20 text-emerald-300 p-3 rounded-lg text-xs font-sans leading-relaxed ltr text-left dir-ltr max-h-36 overflow-y-auto">
+            <div className="flex items-start gap-2 bg-[#121215] border border-emerald-500/20 text-emerald-300 p-2.5 rounded text-xs font-sans max-h-32 overflow-y-auto">
               <pre className="font-sans whitespace-pre-wrap">{salesProposal}</pre>
             </div>
           )}

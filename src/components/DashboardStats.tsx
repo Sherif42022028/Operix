@@ -12,44 +12,44 @@ export const DashboardStats: React.FC<DashboardStatsProps> = ({ currentAgency })
 
   const stats = [
     {
-      title: "إجمالي الإيرادات المحصلة",
+      title: "TOTAL REVENUE",
       value: isAlpha ? "$15,000.00" : "$30,000.00",
-      sub: "+12.5% مقارنة بالشهر السابق",
-      statusDot: "bg-emerald-400 shadow-emerald-400/50",
+      sub: "+12.5% vs last month",
+      statusDot: "bg-emerald-400",
     },
     {
-      title: "المشاريع المعرضة للتأخير",
+      title: "AT-RISK PROJECTS",
       value: isAlpha ? "01" : "00",
-      sub: isAlpha ? "يتطلب مراجعة مهام المشروع" : "جميع المواعيد منتظمة",
-      statusDot: isAlpha ? "bg-amber-400 shadow-amber-400/50" : "bg-zinc-600",
+      sub: isAlpha ? "Requires PM review" : "All schedules on time",
+      statusDot: isAlpha ? "bg-amber-400" : "bg-zinc-600",
     },
     {
-      title: "قيمة صفقات الـ CRM",
+      title: "CRM PIPELINE VALUE",
       value: isAlpha ? "$145,000.00" : "$85,000.00",
-      sub: "2 صفقات قيد التفاوض والتقديم",
-      statusDot: "bg-blue-400 shadow-blue-400/50",
+      sub: "2 active deals",
+      statusDot: "bg-blue-400",
     },
     {
-      title: "مستندات RAG المفرغة",
+      title: "INDEXED DOCUMENTS",
       value: isAlpha ? "02 Docs" : "01 Doc",
-      sub: "مفهرسة بنجاح في pgvector",
-      statusDot: "bg-purple-400 shadow-purple-400/50",
+      sub: "Vector RAG enabled",
+      statusDot: "bg-purple-400",
     },
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-5 mb-8">
+    <div className="grid grid-cols-4 gap-4 mb-6">
       {stats.map((stat, i) => (
         <div
           key={i}
-          className="saas-card p-5 flex flex-col justify-between"
+          className="saas-card p-4 flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">{stat.title}</span>
-            <div className={`w-2 h-2 rounded-full ${stat.statusDot} shadow-sm`} />
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">{stat.title}</span>
+            <div className={`w-1.5 h-1.5 rounded-full ${stat.statusDot}`} />
           </div>
-          <div className="text-2xl font-bold font-mono text-zinc-100 tracking-tight mb-1.5">{stat.value}</div>
-          <div className="text-xs text-zinc-500 font-light leading-snug">{stat.sub}</div>
+          <div className="text-xl font-bold font-mono text-zinc-100 tracking-tight mb-1">{stat.value}</div>
+          <div className="text-xs text-zinc-500 font-normal">{stat.sub}</div>
         </div>
       ))}
     </div>
