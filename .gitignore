@@ -1,0 +1,33 @@
+# Reference vendor subtrees
+/AI Meeting Assistant/
+/AI Project Manager & Sales Agents/
+/RAG & Text-to-SQL/
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+
+# Python cache & virtualenv
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# IDE & OS files
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.production.local
