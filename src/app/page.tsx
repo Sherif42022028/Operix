@@ -8,6 +8,8 @@ import { AiCopilotConsole } from "@/components/AiCopilotConsole";
 import { CrmPipeline } from "@/components/CrmPipeline";
 import { ProjectsTable } from "@/components/ProjectsTable";
 import { AgentControlPanel } from "@/components/AgentControlPanel";
+import { FinanceView } from "@/components/FinanceView";
+import { TranscriptsView } from "@/components/TranscriptsView";
 import { Agency } from "@/types";
 
 const mockAgencies: Agency[] = [
@@ -44,29 +46,62 @@ export default function Home() {
         setActiveTab={setActiveTab}
       />
 
-      {/* Main Content */}
+      {/* Main Workspace Container */}
       <main className="flex-1 ml-60 p-6 max-w-7xl mx-auto w-full space-y-6">
         {/* 2. Command Center Header */}
         <CommandBar currentAgency={currentAgency} onNewProposal={handleNewProposal} />
 
-        {/* 3. Dashboard KPI Metrics */}
-        <DashboardStats currentAgency={currentAgency} />
+        {/* 3. Dynamic Tabbed Views */}
+        {activeTab === "dashboard" && (
+          <div className="space-y-6">
+            <DashboardStats currentAgency={currentAgency} />
+            <div className="grid grid-cols-3 gap-6">
+              <div className="col-span-2">
+                <ProjectsTable currentAgency={currentAgency} />
+              </div>
+              <div className="col-span-1">
+                <AgentControlPanel currentAgency={currentAgency} />
+              </div>
+            </div>
+            <AiCopilotConsole currentAgency={currentAgency} />
+          </div>
+        )}
 
-        {/* 4. English AI Copilot Console */}
-        <AiCopilotConsole currentAgency={currentAgency} />
+        {activeTab === "copilot" && (
+          <div className="space-y-6">
+            <AiCopilotConsole currentAgency={currentAgency} />
+          </div>
+        )}
 
-        {/* 5. CRM Sales Pipeline */}
-        <CrmPipeline currentAgency={currentAgency} />
+        {activeTab === "crm" && (
+          <div className="space-y-6">
+            <CrmPipeline currentAgency={currentAgency} />
+          </div>
+        )}
 
-        {/* 6. Projects & CrewAI Agents Split Grid */}
-        <div className="grid grid-cols-3 gap-6">
-          <div className="col-span-2">
+        {activeTab === "projects" && (
+          <div className="space-y-6">
             <ProjectsTable currentAgency={currentAgency} />
           </div>
-          <div className="col-span-1">
+        )}
+
+        {activeTab === "finance" && (
+          <div className="space-y-6">
+            <FinanceView currentAgency={currentAgency} />
+          </div>
+        )}
+
+        {activeTab === "transcripts" && (
+          <div className="space-y-6">
+            <TranscriptsView currentAgency={currentAgency} />
+          </div>
+        )}
+
+        {activeTab === "agents" && (
+          <div className="space-y-6">
             <AgentControlPanel currentAgency={currentAgency} />
           </div>
-        </div>
+        )}
       </main>
     </div>
   );
