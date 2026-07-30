@@ -58,10 +58,62 @@ class AutomationTriggerRequest(BaseModel):
     event_type: str
     payload: dict
 
+class LeadCreateRequest(BaseModel):
+    agency_id: str
+    name: str
+    company: str
+    value: float
+    stage: Optional[str] = "NEW"
+
+class InvoiceCreateRequest(BaseModel):
+    agency_id: str
+    client_name: str
+    amount: float
+
+# In-memory storage fallback for dynamic session items
+demo_leads_db = []
+demo_invoices_db = []
+
 # API Endpoints
 @app.get("/health")
 def health_check():
     return {"status": "HEALTHY", "service": "Agency OS AI Microservice", "version": "1.0.0"}
+
+@app.post("/api/v1/crm/leads")
+def create_lead(req: LeadCreateRequest):
+    """Create a new lead endpoint"""
+    new_lead = {
+        "id": f"lead-{len(demo_leads_db)+100}",
+        "agency_id": req.agency_id,
+        "name": req.name,
+        "company": req.company,
+        "value": req.value,
+        "stage": req.stage
+    }
+    demo_leads_db.append(new_lead)
+    return {"status": "SUCCESS", "message": "Lead created successfully", "lead": new_lead}
+
+@app.get("/api/v1/crm/leads")
+def get_leads(agency_id: str):
+    """Get all leads for an agency"""
+    agency_leads = [l for l in demo_leads_db if l["agency_id"] == agency_id]
+    return {"status": "SUCCESS", "agency_id": agency_id, "leads": agency_leads}
+
+@app.post("/api/v1/finance/invoices")
+def create_invoice(req: InvoiceCreateRequest):
+    """Issue a new invoice endpoint"""
+    tax = round(req.amount * 0.14, 2)
+    new_inv = {
+        "id": f"INV-2026-{100 + len(demo_invoices_db)}",
+        "agency_id": req.agency_id,
+        "client": req.client_name,
+        "amount": req.amount,
+        "tax": tax,
+        "status": "PENDING",
+        "dueDate": "2026-08-15"
+    }
+    demo_invoices_db.append(new_inv)
+    return {"status": "SUCCESS", "invoice": new_inv}
 
 @app.post("/api/v1/copilot/text2sql")
 def execute_text2sql(req: CopilotQueryRequest):
