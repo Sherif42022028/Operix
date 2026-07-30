@@ -1,19 +1,14 @@
 import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals.js";
-import nextTs from "eslint-config-next/typescript.js";
+import nextPlugin from "eslint-config-next";
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
+export default defineConfig([
+  nextPlugin,
   globalIgnores([
     ".next/**",
     "out/**",
     "build/**",
-    "next-env.d.ts",
     "ai_service/**",
     "database/**",
     "tests/**",
   ]),
 ]);
-
-export default eslintConfig;
