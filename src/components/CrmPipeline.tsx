@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Plus } from "lucide-react";
+import { UserPlus, ArrowLeft } from "lucide-react";
 import { Agency } from "@/types";
 
 interface CrmPipelineProps {
@@ -14,24 +14,24 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({ currentAgency }) => {
   const columns = [
     {
       id: "NEW",
-      title: "جديد (NEW)",
-      color: "bg-blue-500",
+      title: "عملاء محتملون (NEW)",
+      dotColor: "bg-blue-400 shadow-blue-400/50",
       leads: isAlpha
         ? [{ id: "l1", name: "Bruce Wayne", company: "Wayne Enterprises", value: 120000 }]
         : [],
     },
     {
       id: "PROPOSAL",
-      title: "عرض مرسل (PROPOSAL)",
-      color: "bg-amber-500",
+      title: "عروض مرسلة (PROPOSAL)",
+      dotColor: "bg-amber-400 shadow-amber-400/50",
       leads: isAlpha
         ? [{ id: "l2", name: "Michael Scott", company: "Dunder Mifflin", value: 25000 }]
         : [],
     },
     {
       id: "WON",
-      title: "صفقة مغلقة (WON)",
-      color: "bg-emerald-500",
+      title: "صفقات مغلقة (WON)",
+      dotColor: "bg-emerald-400 shadow-emerald-400/50",
       leads: !isAlpha
         ? [{ id: "l3", name: "Tony Stark", company: "Stark Industries", value: 85000 }]
         : [],
@@ -39,46 +39,55 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({ currentAgency }) => {
   ];
 
   return (
-    <div className="bg-[#121215] border border-white/[0.07] rounded-md p-4 mb-6">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-zinc-200">مسار المبيعات CRM</span>
-          <span className="text-[10px] font-mono text-zinc-500">Pipeline View</span>
+    <div className="saas-card p-6 mb-8">
+      {/* Section Header */}
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h3 className="text-sm font-semibold text-zinc-100 tracking-tight">مسار المبيعات والصفقات (CRM Pipeline)</h3>
+          <p className="text-xs text-zinc-400 font-light mt-0.5">تتبع دورة حياة العميل من الاتصال الأول حتى إغلاق الصفقة</p>
         </div>
-        <button className="text-[11px] font-sans text-zinc-400 hover:text-zinc-200 bg-zinc-900 border border-zinc-800 px-2 py-1 rounded flex items-center gap-1 transition-all">
-          <Plus className="w-3 h-3 text-zinc-400" />
-          <span>إضافة صفقة</span>
+        <button className="text-xs font-sans text-zinc-300 hover:text-white bg-[#09090b] border border-white/[0.08] hover:border-white/[0.15] px-3.5 py-2 rounded-lg flex items-center gap-2 transition-all">
+          <UserPlus className="w-3.5 h-3.5 opacity-70" />
+          <span>إضافة عميل جديد</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      {/* Pipeline Columns */}
+      <div className="grid grid-cols-3 gap-5">
         {columns.map((col) => (
-          <div key={col.id} className="bg-[#09090b] border border-white/[0.07] rounded p-2.5">
-            <div className="flex items-center justify-between mb-2 px-1">
-              <div className="flex items-center gap-1.5">
-                <div className={`w-1.5 h-1.5 rounded-full ${col.color}`} />
-                <span className="text-[11px] font-mono text-zinc-400">{col.title}</span>
+          <div key={col.id} className="bg-[#09090b] border border-white/[0.06] rounded-xl p-4 space-y-3">
+            {/* Column Header */}
+            <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] px-1">
+              <div className="flex items-center gap-2">
+                <div className={`w-2 h-2 rounded-full ${col.dotColor}`} />
+                <span className="text-xs font-mono text-zinc-300 font-medium">{col.title}</span>
               </div>
-              <span className="text-[10px] font-mono text-zinc-600">{col.leads.length}</span>
+              <span className="text-xs font-mono text-zinc-500 bg-white/[0.04] px-2 py-0.5 rounded">
+                {col.leads.length}
+              </span>
             </div>
 
-            <div className="space-y-2">
+            {/* Leads Cards */}
+            <div className="space-y-3">
               {col.leads.map((lead) => (
                 <div
                   key={lead.id}
-                  className="bg-[#121215] border border-white/[0.07] rounded p-2.5 hover:border-zinc-700 transition-colors cursor-pointer"
+                  className="bg-[#121215] border border-white/[0.06] hover:border-white/[0.12] rounded-lg p-4 transition-all cursor-pointer group"
                 >
-                  <div className="flex items-center justify-between text-xs font-medium text-zinc-200 mb-1">
-                    <span>{lead.name}</span>
-                    <span className="text-[11px] font-mono text-emerald-400">${lead.value.toLocaleString()}</span>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="font-semibold text-zinc-100 text-xs">{lead.name}</span>
+                    <span className="font-mono text-xs text-zinc-200 font-bold">${lead.value.toLocaleString()}</span>
                   </div>
-                  <div className="text-[11px] text-zinc-500 font-sans">{lead.company}</div>
+                  <div className="flex items-center justify-between text-xs text-zinc-400 font-light">
+                    <span>{lead.company}</span>
+                    <ArrowLeft className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-zinc-300 transition-opacity" />
+                  </div>
                 </div>
               ))}
 
               {col.leads.length === 0 && (
-                <div className="text-center py-6 text-[10px] font-mono text-zinc-700 border border-dashed border-zinc-900 rounded">
-                  EMPTY
+                <div className="text-center py-8 text-xs font-mono text-zinc-600 border border-dashed border-white/[0.04] rounded-lg">
+                  لا توجد صفقات في هذه المرحلة
                 </div>
               )}
             </div>

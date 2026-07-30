@@ -16,19 +16,17 @@ export const ProjectsTable: React.FC<ProjectsTableProps> = ({ currentAgency }) =
           id: "p1",
           name: "Acme Website Redesign",
           client: "Acme E-Commerce",
-          budget: "$35,000.00",
-          deadline: "-2 days",
+          budget: 35000,
+          deadline: "منذ يومين (متأخر)",
           status: "DELAYED",
-          statusDot: "bg-red-500",
         },
         {
           id: "p2",
           name: "Luxuria Luxury Rebrand",
           client: "Luxuria Perfumes",
-          budget: "$50,000.00",
-          deadline: "+30 days",
+          budget: 50000,
+          deadline: "بعد 30 يوم",
           status: "ACTIVE",
-          statusDot: "bg-emerald-500",
         },
       ]
     : [
@@ -36,46 +34,69 @@ export const ProjectsTable: React.FC<ProjectsTableProps> = ({ currentAgency }) =
           id: "p3",
           name: "Fintech Mobile App",
           client: "Fintech Dynamics",
-          budget: "$65,000.00",
-          deadline: "Completed",
+          budget: 65000,
+          deadline: "مكتمل",
           status: "COMPLETED",
-          statusDot: "bg-blue-500",
         },
       ];
 
   return (
-    <div className="bg-[#121215] border border-white/[0.07] rounded-md p-4">
-      <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-semibold text-zinc-200">جدول المشاريع والعمليات</span>
-        <span className="text-[10px] font-mono text-zinc-500">{projects.length} Entries</span>
+    <div className="saas-card p-6">
+      <div className="flex items-center justify-between mb-5">
+        <div>
+          <h3 className="text-sm font-semibold text-zinc-100 tracking-tight">إدارة المشاريع والعمليات</h3>
+          <p className="text-xs text-zinc-400 font-light mt-0.5">متابعة دقيقة لميزانيات ومواعيد تسليم المشاريع النشطة</p>
+        </div>
+        <span className="text-xs font-mono text-zinc-400 bg-[#09090b] border border-white/[0.08] px-3 py-1 rounded-md">
+          {projects.length} مشاريع
+        </span>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-right text-xs">
           <thead>
-            <tr className="border-b border-white/[0.07] text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-              <th className="pb-2 pr-2 font-normal">اسم المشروع</th>
-              <th className="pb-2 font-normal">العميل</th>
-              <th className="pb-2 font-normal">الميزانية</th>
-              <th className="pb-2 font-normal">التسليم</th>
-              <th className="pb-2 pl-2 font-normal">الحالة</th>
+            <tr className="border-b border-white/[0.06] text-[11px] font-mono text-zinc-400 uppercase tracking-wider">
+              <th className="pb-3 pr-3 font-medium">اسم المشروع</th>
+              <th className="pb-3 font-medium">العميل النهائي</th>
+              <th className="pb-3 font-medium">الميزانية الإجمالية</th>
+              <th className="pb-3 font-medium">موعد التسليم</th>
+              <th className="pb-3 pl-3 font-medium">الحالة</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/[0.04]">
-            {projects.map((proj) => (
-              <tr key={proj.id} className="hover:bg-zinc-900/50 transition-colors">
-                <td className="py-2 pr-2 font-medium text-zinc-200">{proj.name}</td>
-                <td className="py-2 text-zinc-400 font-sans">{proj.client}</td>
-                <td className="py-2 text-zinc-300 font-mono">{proj.budget}</td>
-                <td className="py-2 text-zinc-500 font-mono text-[11px]">{proj.deadline}</td>
-                <td className="py-2 pl-2">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px]">
-                    <div className={`w-1.5 h-1.5 rounded-full ${proj.statusDot}`} />
-                    <span className="text-zinc-400">{proj.status}</span>
-                  </div>
-                </td>
-              </tr>
-            ))}
+            {projects.map((proj) => {
+              const isDelayed = proj.status === "DELAYED";
+              const isCompleted = proj.status === "COMPLETED";
+
+              return (
+                <tr key={proj.id} className="hover:bg-white/[0.02] transition-colors">
+                  <td className="py-3.5 pr-3 font-medium text-zinc-100">{proj.name}</td>
+                  <td className="py-3.5 text-zinc-300 font-light">{proj.client}</td>
+                  <td className="py-3.5 text-zinc-200 font-mono font-semibold">
+                    ${proj.budget.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                  </td>
+                  <td className="py-3.5 text-zinc-400 font-mono text-xs">{proj.deadline}</td>
+                  <td className="py-3.5 pl-3">
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium ${
+                        isDelayed
+                          ? "bg-red-500/10 text-red-400 border border-red-500/20"
+                          : isCompleted
+                          ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
+                          : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                      }`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          isDelayed ? "bg-red-400" : isCompleted ? "bg-blue-400" : "bg-emerald-400"
+                        }`}
+                      />
+                      {proj.status}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
