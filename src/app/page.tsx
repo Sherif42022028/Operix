@@ -45,7 +45,7 @@ export default function Home() {
       />
 
       {/* Main Content */}
-      <main className="flex-1 ml-56 p-6 max-w-7xl mx-auto w-full space-y-6">
+      <main className="flex-1 ml-60 p-6 max-w-7xl mx-auto w-full space-y-6">
         {/* 2. Command Center Header */}
         <CommandBar currentAgency={currentAgency} onNewProposal={handleNewProposal} />
 
