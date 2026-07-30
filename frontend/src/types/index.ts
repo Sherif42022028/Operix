@@ -28,6 +28,6 @@ export interface CopilotQueryResult {
   question: string;
   agency_id: string;
   generated_sql: string;
-  results: any[];
+  results: Record<string, unknown>[];
   summary: string;
 }

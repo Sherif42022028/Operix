@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Search, Shield, Plus, Bell, Command } from "lucide-react";
+import { Search, Shield, Plus, Bell } from "lucide-react";
 import { Agency } from "@/types";
 
 interface CommandBarProps {
@@ -20,7 +20,7 @@ export const CommandBar: React.FC<CommandBarProps> = ({ currentAgency, onNewProp
           </span>
         </div>
         <p className="text-xs text-zinc-500 mt-0.5 font-sans">
-          بيئة معزولة برمجياً لقاعدة البيانات لقراءة ومتابعة مؤشرات الأداء والعملاء
+          بيئة معزولة برمجياً لقراءة بيانات {currentAgency.name}
         </p>
       </div>
 

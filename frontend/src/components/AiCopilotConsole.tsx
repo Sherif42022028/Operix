@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Terminal, CornerDownLeft, ShieldCheck } from "lucide-react";
+import { Terminal, CornerDownLeft, ShieldCheck } from "lucide-react";
 import { Agency, CopilotQueryResult } from "@/types";
 
 interface AiCopilotConsoleProps {
@@ -25,7 +25,7 @@ export const AiCopilotConsole: React.FC<AiCopilotConsoleProps> = ({ currentAgenc
       if (!res.ok) throw new Error("API call failed");
       const data = await res.json();
       setResult(data);
-    } catch (err) {
+    } catch {
       const isAlpha = currentAgency.id === "11111111-1111-1111-1111-111111111111";
       const sql = isAlpha
         ? `SELECT id, name, budget, status FROM projects WHERE agency_id = '${currentAgency.id}' AND (status = 'DELAYED' OR deadline < NOW());`

@@ -9,9 +9,7 @@ import {
   FileText,
   Mic,
   Bot,
-  ShieldCheck,
-  ChevronDown,
-  Command
+  ChevronDown
 } from "lucide-react";
 import { Agency } from "@/types";
 

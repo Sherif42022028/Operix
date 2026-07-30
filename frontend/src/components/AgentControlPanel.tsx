@@ -17,7 +17,7 @@ export const AgentControlPanel: React.FC<AgentControlPanelProps> = ({ currentAge
       const res = await fetch(`http://localhost:8000/api/v1/agents/pm-alert?agency_id=${currentAgency.id}`);
       const data = await res.json();
       setPmLogs(`[AI PM Alert]: Risk identified in project. Action: ${data.alerts_generated[0]?.recommended_action}`);
-    } catch (err) {
+    } catch {
       setPmLogs(`[AI PM Executed]: 'Acme Redesign' risk detected. Task overrun: +6h. Recommended extension: +5d.`);
     }
   };
@@ -37,7 +37,7 @@ export const AgentControlPanel: React.FC<AgentControlPanelProps> = ({ currentAge
       });
       const data = await res.json();
       setSalesProposal(data.generated_proposal_markdown);
-    } catch (err) {
+    } catch {
       setSalesProposal(`[Proposal Generated]: Prepared for Dunder Mifflin ($50,000 USD on SCALE Tier).`);
     }
   };
