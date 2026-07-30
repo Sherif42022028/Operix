@@ -1,33 +1,44 @@
-# Reference vendor subtrees
+# Reference vendor repos
 /AI Meeting Assistant/
 /AI Project Manager & Sales Agents/
 /RAG & Text-to-SQL/
 
-# Dependencies
-node_modules/
-.pnpm-store/
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Next.js build output
-.next/
-out/
-build/
-dist/
+# testing
+/coverage
 
-# Python cache & virtualenv
-__pycache__/
-*.pyc
-.venv/
-venv/
-env/
+# next.js
+/.next/
+/out/
 
-# IDE & OS files
+# production
+/build
+
+# misc
 .DS_Store
-*.log
-.vscode/
-.idea/
+*.pem
 
-# Environment files
-.env
-.env.local
-.env.development.local
-.env.production.local
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
