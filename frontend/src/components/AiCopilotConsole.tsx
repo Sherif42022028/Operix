@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Send, Terminal, Database, ShieldAlert } from "lucide-react";
+import { Sparkles, Terminal, CornerDownLeft, ShieldCheck } from "lucide-react";
 import { Agency, CopilotQueryResult } from "@/types";
 
 interface AiCopilotConsoleProps {
@@ -26,7 +26,6 @@ export const AiCopilotConsole: React.FC<AiCopilotConsoleProps> = ({ currentAgenc
       const data = await res.json();
       setResult(data);
     } catch (err) {
-      // Direct mock fallback demonstrating multi-tenant SQL sanitization
       const isAlpha = currentAgency.id === "11111111-1111-1111-1111-111111111111";
       const sql = isAlpha
         ? `SELECT id, name, budget, status FROM projects WHERE agency_id = '${currentAgency.id}' AND (status = 'DELAYED' OR deadline < NOW());`
@@ -49,57 +48,45 @@ export const AiCopilotConsole: React.FC<AiCopilotConsoleProps> = ({ currentAgenc
   };
 
   return (
-    <div className="bg-[#18181b]/70 backdrop-blur-xl border border-[#D4AF37]/30 rounded-2xl p-6 mb-8 shadow-2xl shadow-black/50">
-      <div className="flex items-center gap-3 mb-2">
-        <Sparkles className="w-5 h-5 text-[#D4AF37]" />
-        <h3 className="text-lg font-semibold text-white">مساعد الذكاء الاصطناعي (AI Copilot & Vanna Text-to-SQL)</h3>
+    <div className="bg-[#121215] border border-white/[0.07] rounded-md p-4 mb-6">
+      <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center gap-2">
+          <Terminal className="w-4 h-4 text-zinc-400" />
+          <h3 className="text-xs font-semibold text-zinc-200">وحدة استعلامات الـ AI Copilot (Vanna Text-to-SQL)</h3>
+        </div>
+        <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 bg-zinc-950 border border-zinc-800 px-2 py-0.5 rounded">
+          <ShieldCheck className="w-3 h-3 text-emerald-400" /> Tenant Scoped
+        </div>
       </div>
-      <p className="text-xs text-zinc-400 mb-4">
-        اطرح أسئلتك الاستعلامية باللغة العربية أو الإنجليزية للاستعلام من قاعدة بيانات Neon DB بفرض عزل التصفية التلقائي:
-      </p>
 
-      {/* Input Row */}
-      <div className="flex gap-3 mb-4">
+      {/* Input Field */}
+      <div className="relative mb-3">
         <input
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder="مثال: ما هو إجمالي إيرادات هذا الشهر للمشاريع المنتهية؟"
-          className="flex-1 bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-[#D4AF37] transition-all"
+          placeholder="اطرح استعلاماً عن القاعدة..."
+          className="w-full bg-[#09090b] text-xs text-zinc-200 border border-white/[0.07] rounded px-3 py-2 outline-none focus:border-zinc-700 transition-all font-sans pl-20"
         />
         <button
           onClick={handleQuery}
           disabled={loading}
-          className="bg-gradient-to-b from-[#D4AF37] to-[#B8962E] text-black font-semibold px-6 py-3 rounded-xl text-xs flex items-center gap-2 hover:brightness-110 disabled:opacity-50 transition-all"
+          className="absolute left-1.5 top-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-2.5 py-1 rounded text-[11px] font-mono flex items-center gap-1 transition-all disabled:opacity-50"
         >
-          <Send className="w-4 h-4" />
-          <span>{loading ? "جاري الاستعلام..." : "تشغيل الاستعلام"}</span>
+          <span>{loading ? "..." : "تشغيل"}</span>
+          <CornerDownLeft className="w-3 h-3 text-zinc-400" />
         </button>
       </div>
 
-      {/* Output Console */}
+      {/* Output Log */}
       {result && (
-        <div className="bg-[#09090b] border border-white/10 rounded-xl p-4 space-y-3 font-mono text-xs">
-          <div className="flex items-center justify-between text-[#D4AF37]">
-            <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4" />
-              <span className="font-semibold">Vanna.ai Generated SQL (Scoped):</span>
-            </div>
-            <div className="flex items-center gap-1 text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
-              <ShieldAlert className="w-3 h-3" /> Multi-Tenant Secured
-            </div>
-          </div>
-
-          <div className="bg-black p-3 rounded-lg text-emerald-300 overflow-x-auto ltr text-left dir-ltr">
+        <div className="bg-[#09090b] border border-white/[0.07] rounded p-3 space-y-2 font-mono text-[11px]">
+          <div className="text-zinc-500 text-[10px] uppercase tracking-wider">استعلام SQL المولد تلقائياً:</div>
+          <div className="bg-zinc-950 p-2 rounded text-emerald-400 border border-zinc-900 ltr text-left dir-ltr overflow-x-auto">
             <code>{result.generated_sql}</code>
           </div>
-
-          <div className="flex items-center gap-2 text-white pt-2">
-            <Database className="w-4 h-4 text-blue-400" />
-            <span className="font-semibold">Neon DB Live Data Response:</span>
-          </div>
-
-          <div className="bg-zinc-950 p-3 rounded-lg text-zinc-300 overflow-x-auto ltr text-left dir-ltr">
+          <div className="text-zinc-500 text-[10px] uppercase tracking-wider pt-1">نتائج الاستعلام المباشرة:</div>
+          <div className="bg-zinc-950 p-2 rounded text-zinc-300 border border-zinc-900 ltr text-left dir-ltr overflow-x-auto">
             <pre>{JSON.stringify(result.results, null, 2)}</pre>
           </div>
         </div>

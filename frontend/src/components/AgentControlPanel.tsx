@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Bot, Play, CheckCircle, FileText } from "lucide-react";
+import { Bot, Play, FileText } from "lucide-react";
 import { Agency } from "@/types";
 
 interface AgentControlPanelProps {
@@ -16,9 +16,9 @@ export const AgentControlPanel: React.FC<AgentControlPanelProps> = ({ currentAge
     try {
       const res = await fetch(`http://localhost:8000/api/v1/agents/pm-alert?agency_id=${currentAgency.id}`);
       const data = await res.json();
-      setPmLogs(`🚨 [CrewAI PM Risk Alert]: Found ${data.alerts_generated.length} risk(s). Action: ${data.alerts_generated[0]?.recommended_action}`);
+      setPmLogs(`[AI PM Alert]: Risk identified in project. Action: ${data.alerts_generated[0]?.recommended_action}`);
     } catch (err) {
-      setPmLogs(`🚨 [CrewAI PM Agent Executed]: Checked project 'Acme Website Redesign'. Risk: Task overran estimated hours by 6h. Recommended extension: +5 days.`);
+      setPmLogs(`[AI PM Executed]: 'Acme Redesign' risk detected. Task overrun: +6h. Recommended extension: +5d.`);
     }
   };
 
@@ -38,51 +38,51 @@ export const AgentControlPanel: React.FC<AgentControlPanelProps> = ({ currentAge
       const data = await res.json();
       setSalesProposal(data.generated_proposal_markdown);
     } catch (err) {
-      setSalesProposal(`✨ [Proposal Generated]: Prepared for Dunder Mifflin ($50,000 USD on SCALE Tier). Handover target: 8 weeks.`);
+      setSalesProposal(`[Proposal Generated]: Prepared for Dunder Mifflin ($50,000 USD on SCALE Tier).`);
     }
   };
 
   return (
-    <div className="bg-[#18181b] border border-white/10 rounded-2xl p-6">
-      <div className="flex items-center gap-2 mb-6">
-        <Bot className="w-5 h-5 text-[#D4AF37]" />
-        <h3 className="text-lg font-semibold text-white">وكلاء CrewAI المستقلون</h3>
+    <div className="bg-[#121215] border border-white/[0.07] rounded-md p-4">
+      <div className="flex items-center gap-2 mb-3">
+        <Bot className="w-4 h-4 text-zinc-400" />
+        <h3 className="text-xs font-semibold text-zinc-200">وكلاء CrewAI المستقلون</h3>
       </div>
 
-      <div className="space-y-4">
-        {/* Agent 1 */}
-        <div className="bg-[#111113] border border-white/10 rounded-xl p-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-semibold text-sm text-[#D4AF37]">AI Project Manager Agent</span>
+      <div className="space-y-3">
+        {/* PM Agent */}
+        <div className="bg-[#09090b] border border-white/[0.07] rounded p-2.5">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="font-mono text-xs text-zinc-300">AI Project Manager</span>
             <button
               onClick={runPmAgent}
-              className="bg-white/5 border border-white/10 hover:bg-white/10 text-white text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5"
+              className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[10px] font-mono px-2 py-0.5 rounded flex items-center gap-1 transition-all"
             >
-              <Play className="w-3.5 h-3.5" /> فحص المخاطر
+              <Play className="w-2.5 h-2.5" /> RUN
             </button>
           </div>
-          <p className="text-xs text-zinc-400 mb-2">يرصد تأخير المهام وإصدار التنبيهات الاستباقية لتفادي تجاوز المواعيد.</p>
+          <p className="text-[11px] text-zinc-500 font-sans mb-1">رصد تأخير المهام وإصدار التنبيهات</p>
           {pmLogs && (
-            <div className="bg-black/60 border border-red-500/20 text-red-300 p-3 rounded-lg text-xs font-mono">
+            <div className="bg-zinc-950 border border-zinc-900 text-amber-400 p-2 rounded text-[10px] font-mono ltr text-left dir-ltr">
               {pmLogs}
             </div>
           )}
         </div>
 
-        {/* Agent 2 */}
-        <div className="bg-[#111113] border border-white/10 rounded-xl p-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-semibold text-sm text-[#D4AF37]">AI Sales Proposal Agent</span>
+        {/* Sales Agent */}
+        <div className="bg-[#09090b] border border-white/[0.07] rounded p-2.5">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="font-mono text-xs text-zinc-300">AI Sales Proposal Agent</span>
             <button
               onClick={runSalesAgent}
-              className="bg-white/5 border border-white/10 hover:bg-white/10 text-white text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5"
+              className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[10px] font-mono px-2 py-0.5 rounded flex items-center gap-1 transition-all"
             >
-              <FileText className="w-3.5 h-3.5" /> توليد عقد / عرض
+              <FileText className="w-2.5 h-2.5" /> BUILD
             </button>
           </div>
-          <p className="text-xs text-zinc-400 mb-2">يحلل ميزانيات العملاء الجدد ويولد عروض أسعار تفاعلية بصيغة Markdown.</p>
+          <p className="text-[11px] text-zinc-500 font-sans mb-1">توليد عروض أسعار تفاعلية تلقائياً</p>
           {salesProposal && (
-            <div className="bg-black/60 border border-emerald-500/20 text-emerald-300 p-3 rounded-lg text-xs font-mono ltr text-left dir-ltr max-h-40 overflow-y-auto">
+            <div className="bg-zinc-950 border border-zinc-900 text-emerald-400 p-2 rounded text-[10px] font-mono ltr text-left dir-ltr max-h-32 overflow-y-auto">
               <pre>{salesProposal}</pre>
             </div>
           )}

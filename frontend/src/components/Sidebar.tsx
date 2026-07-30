@@ -6,11 +6,12 @@ import {
   Sparkles,
   Kanban,
   FolderKanban,
-  FileSpreadsheet,
+  FileText,
   Mic,
   Bot,
   ShieldCheck,
-  ChevronDown
+  ChevronDown,
+  Command
 } from "lucide-react";
 import { Agency } from "@/types";
 
@@ -30,32 +31,35 @@ export const Sidebar: React.FC<SidebarProps> = ({
   setActiveTab
 }) => {
   const navItems = [
-    { id: "dashboard", label: "لوحة التحكم", icon: LayoutDashboard },
-    { id: "copilot", label: "AI Copilot & SQL", icon: Sparkles },
-    { id: "crm", label: "إدارة العملاء (CRM)", icon: Kanban },
-    { id: "projects", label: "المشاريع والمهام", icon: FolderKanban },
-    { id: "finance", label: "المالية والفواتير", icon: FileSpreadsheet },
-    { id: "transcripts", label: "تفريغ الاجتماعات", icon: Mic },
-    { id: "agents", label: "وكلاء CrewAI", icon: Bot },
+    { id: "dashboard", label: "لوحة التحكم", icon: LayoutDashboard, kbd: "G D" },
+    { id: "copilot", label: "AI Copilot & SQL", icon: Sparkles, kbd: "G S" },
+    { id: "crm", label: "إدارة العملاء CRM", icon: Kanban, kbd: "G C" },
+    { id: "projects", label: "المشاريع والمهام", icon: FolderKanban, kbd: "G P" },
+    { id: "finance", label: "المالية والفواتير", icon: FileText, kbd: "G F" },
+    { id: "transcripts", label: "تفريغ الاجتماعات", icon: Mic, kbd: "G M" },
+    { id: "agents", label: "وكلاء CrewAI", icon: Bot, kbd: "G A" },
   ];
 
   return (
-    <aside className="w-64 bg-[#111113] border-l border-white/10 flex flex-col h-screen fixed top-0 right-0 z-50 p-4 select-none">
+    <aside className="w-60 bg-[#0c0c0e] border-l border-white/[0.07] flex flex-col h-screen fixed top-0 right-0 z-50 p-3 select-none">
       {/* Brand Header */}
-      <div className="flex items-center gap-3 pb-6 border-b border-white/10 mb-6">
-        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#D4AF37] to-[#8A6D1C] flex items-center justify-center text-black font-bold text-lg shadow-lg shadow-[#D4AF37]/20">
-          A
+      <div className="flex items-center justify-between px-2 py-2.5 border-b border-white/[0.07] mb-3">
+        <div className="flex items-center gap-2.5">
+          <div className="w-6 h-6 rounded bg-zinc-100 flex items-center justify-center text-black font-bold text-xs font-mono">
+            OP
+          </div>
+          <span className="font-medium text-xs text-zinc-200 tracking-tight">Agency OS</span>
         </div>
-        <div>
-          <h2 className="font-semibold text-white text-base tracking-tight">Agency OS</h2>
-          <span className="text-[10px] bg-[#D4AF37]/15 text-[#D4AF37] px-2 py-0.5 rounded border border-[#D4AF37]/30 uppercase font-mono">
-            SaaS Enterprise
-          </span>
-        </div>
+        <span className="text-[10px] font-mono text-zinc-500 bg-zinc-900 border border-zinc-800 px-1.5 py-0.5 rounded">
+          v1.0
+        </span>
       </div>
 
-      {/* Navigation Items */}
-      <nav className="flex-1 space-y-1">
+      {/* Navigation Links */}
+      <nav className="flex-1 space-y-0.5">
+        <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+          القائمة الرئيسية
+        </div>
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -63,24 +67,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all ${
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded text-xs font-normal transition-colors ${
                 isActive
-                  ? "bg-white/10 text-white border-r-2 border-[#D4AF37] shadow-sm"
-                  : "text-zinc-400 hover:text-white hover:bg-white/5"
+                  ? "bg-zinc-800/80 text-white font-medium shadow-sm"
+                  : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60"
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? "text-[#D4AF37]" : "text-zinc-400"}`} />
-              <span>{item.label}</span>
+              <div className="flex items-center gap-2.5">
+                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-zinc-500"}`} />
+                <span>{item.label}</span>
+              </div>
+              <span className="text-[10px] font-mono text-zinc-600">{item.kbd}</span>
             </button>
           );
         })}
       </nav>
 
       {/* Multi-Tenant Switcher */}
-      <div className="mt-auto bg-[#18181b] border border-white/10 rounded-xl p-3">
-        <div className="flex items-center justify-between text-xs text-zinc-400 mb-2 font-mono">
+      <div className="mt-auto bg-[#121215] border border-white/[0.07] rounded-lg p-2.5">
+        <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 mb-1.5">
           <span>الوكالة النشطة</span>
-          <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
         </div>
         <div className="relative">
           <select
@@ -89,15 +96,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               const selected = agencies.find((a) => a.id === e.target.value);
               if (selected) onAgencyChange(selected);
             }}
-            className="w-full bg-[#09090b] text-white border border-white/10 rounded-lg px-3 py-2 text-xs font-medium appearance-none outline-none focus:border-[#D4AF37] cursor-pointer"
+            className="w-full bg-zinc-950 text-zinc-200 border border-zinc-800 rounded px-2.5 py-1.5 text-xs font-sans appearance-none outline-none focus:border-zinc-700 cursor-pointer"
           >
             {agencies.map((a) => (
               <option key={a.id} value={a.id}>
-                {a.name} ({a.plan})
+                {a.name} • {a.plan}
               </option>
             ))}
           </select>
-          <ChevronDown className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-2.5 pointer-events-none" />
+          <ChevronDown className="w-3 h-3 text-zinc-500 absolute left-2 top-2.5 pointer-events-none" />
         </div>
       </div>
     </aside>

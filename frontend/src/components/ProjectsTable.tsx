@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { FolderKanban, Clock, CheckCircle2, AlertCircle } from "lucide-react";
 import { Agency } from "@/types";
 
 interface ProjectsTableProps {
@@ -17,17 +16,19 @@ export const ProjectsTable: React.FC<ProjectsTableProps> = ({ currentAgency }) =
           id: "p1",
           name: "Acme Website Redesign",
           client: "Acme E-Commerce",
-          budget: "$35,000",
-          deadline: "منذ يومين (متأخر)",
+          budget: "$35,000.00",
+          deadline: "-2 days",
           status: "DELAYED",
+          statusDot: "bg-red-500",
         },
         {
           id: "p2",
           name: "Luxuria Luxury Rebrand",
           client: "Luxuria Perfumes",
-          budget: "$50,000",
-          deadline: "بعد 30 يوم",
+          budget: "$50,000.00",
+          deadline: "+30 days",
           status: "ACTIVE",
+          statusDot: "bg-emerald-500",
         },
       ]
     : [
@@ -35,55 +36,43 @@ export const ProjectsTable: React.FC<ProjectsTableProps> = ({ currentAgency }) =
           id: "p3",
           name: "Fintech Mobile App",
           client: "Fintech Dynamics",
-          budget: "$65,000",
-          deadline: "مكتمل",
+          budget: "$65,000.00",
+          deadline: "Completed",
           status: "COMPLETED",
+          statusDot: "bg-blue-500",
         },
       ];
 
   return (
-    <div className="bg-[#18181b] border border-white/10 rounded-2xl p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-2">
-          <FolderKanban className="w-5 h-5 text-[#D4AF37]" />
-          <h3 className="text-lg font-semibold text-white">إدارة المشاريع النشطة</h3>
-        </div>
+    <div className="bg-[#121215] border border-white/[0.07] rounded-md p-4">
+      <div className="flex items-center justify-between mb-3">
+        <span className="text-xs font-semibold text-zinc-200">جدول المشاريع والعمليات</span>
+        <span className="text-[10px] font-mono text-zinc-500">{projects.length} Entries</span>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-right text-xs">
           <thead>
-            <tr className="border-b border-white/10 text-zinc-400 font-medium">
-              <th className="pb-3 pr-4">اسم المشروع</th>
-              <th className="pb-3">العميل</th>
-              <th className="pb-3">الميزانية</th>
-              <th className="pb-3">موعد التسليم</th>
-              <th className="pb-3 pl-4">الحالة</th>
+            <tr className="border-b border-white/[0.07] text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+              <th className="pb-2 pr-2 font-normal">اسم المشروع</th>
+              <th className="pb-2 font-normal">العميل</th>
+              <th className="pb-2 font-normal">الميزانية</th>
+              <th className="pb-2 font-normal">التسليم</th>
+              <th className="pb-2 pl-2 font-normal">الحالة</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-white/[0.04]">
             {projects.map((proj) => (
-              <tr key={proj.id} className="hover:bg-white/5 transition-all">
-                <td className="py-3.5 pr-4 font-semibold text-white">{proj.name}</td>
-                <td className="py-3.5 text-zinc-300">{proj.client}</td>
-                <td className="py-3.5 text-[#D4AF37] font-mono font-semibold">{proj.budget}</td>
-                <td className="py-3.5 text-zinc-400">{proj.deadline}</td>
-                <td className="py-3.5 pl-4">
-                  {proj.status === "DELAYED" && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-red-400 bg-red-500/10 border border-red-500/20 px-2.5 py-1 rounded-full">
-                      <AlertCircle className="w-3 h-3" /> DELAYED
-                    </span>
-                  )}
-                  {proj.status === "ACTIVE" && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-                      <Clock className="w-3 h-3" /> ACTIVE
-                    </span>
-                  )}
-                  {proj.status === "COMPLETED" && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 rounded-full">
-                      <CheckCircle2 className="w-3 h-3" /> COMPLETED
-                    </span>
-                  )}
+              <tr key={proj.id} className="hover:bg-zinc-900/50 transition-colors">
+                <td className="py-2 pr-2 font-medium text-zinc-200">{proj.name}</td>
+                <td className="py-2 text-zinc-400 font-sans">{proj.client}</td>
+                <td className="py-2 text-zinc-300 font-mono">{proj.budget}</td>
+                <td className="py-2 text-zinc-500 font-mono text-[11px]">{proj.deadline}</td>
+                <td className="py-2 pl-2">
+                  <div className="flex items-center gap-1.5 font-mono text-[11px]">
+                    <div className={`w-1.5 h-1.5 rounded-full ${proj.statusDot}`} />
+                    <span className="text-zinc-400">{proj.status}</span>
+                  </div>
                 </td>
               </tr>
             ))}
