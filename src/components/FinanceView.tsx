@@ -1,34 +1,76 @@
 "use client";
 
-import React from "react";
-import { DollarSign, FileText, CheckCircle2, Clock, Plus } from "lucide-react";
+import React, { useState } from "react";
+import { DollarSign, FileText, CheckCircle2, Clock, Plus, X } from "lucide-react";
 import { Agency } from "@/types";
 
 interface FinanceViewProps {
   currentAgency: Agency;
 }
 
+interface InvoiceItem {
+  id: string;
+  client: string;
+  amount: number;
+  tax: number;
+  status: "PAID" | "OVERDUE" | "PENDING";
+  dueDate: string;
+}
+
 export const FinanceView: React.FC<FinanceViewProps> = ({ currentAgency }) => {
   const isAlpha = currentAgency.id === "11111111-1111-1111-1111-111111111111";
 
-  const invoices = isAlpha
-    ? [
-        { id: "INV-2026-001", client: "Acme E-Commerce", amount: 15000, tax: 2100, status: "PAID", dueDate: "2026-07-15" },
-        { id: "INV-2026-002", client: "Luxuria Perfumes", amount: 20000, tax: 2800, status: "OVERDUE", dueDate: "2026-07-25" },
-      ]
-    : [
-        { id: "INV-VRTX-101", client: "Fintech Dynamics", amount: 30000, tax: 0, status: "PAID", dueDate: "2026-07-10" },
-      ];
+  const [invoices, setInvoices] = useState<InvoiceItem[]>(
+    isAlpha
+      ? [
+          { id: "INV-2026-001", client: "Acme E-Commerce", amount: 15000, tax: 2100, status: "PAID", dueDate: "2026-07-15" },
+          { id: "INV-2026-002", client: "Luxuria Perfumes", amount: 20000, tax: 2800, status: "OVERDUE", dueDate: "2026-07-25" },
+        ]
+      : [
+          { id: "INV-VRTX-101", client: "Fintech Dynamics", amount: 30000, tax: 0, status: "PAID", dueDate: "2026-07-10" },
+        ]
+  );
+
+  const [showModal, setShowModal] = useState(false);
+  const [clientName, setClientName] = useState("");
+  const [amountVal, setAmountVal] = useState("10000");
+
+  const handleCreateInvoice = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!clientName) return;
+
+    const amt = parseFloat(amountVal) || 0;
+    const tax = Math.round(amt * 0.14);
+
+    const newInv: InvoiceItem = {
+      id: `INV-2026-${Math.floor(100 + Math.random() * 900)}`,
+      client: clientName,
+      amount: amt,
+      tax: tax,
+      status: "PENDING",
+      dueDate: new Date().toISOString().split("T")[0],
+    };
+
+    setInvoices([newInv, ...invoices]);
+    setShowModal(false);
+    setClientName("");
+  };
+
+  const totalRevenue = invoices.filter((i) => i.status === "PAID").reduce((sum, i) => sum + i.amount, 0);
+  const outstanding = invoices.filter((i) => i.status !== "PAID").reduce((sum, i) => sum + i.amount, 0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 relative">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-white/[0.06]">
         <div>
           <h2 className="text-base font-semibold text-zinc-100 tracking-tight">Finance & Invoicing</h2>
           <p className="text-xs text-zinc-500 font-normal mt-0.5">Automated billing, Stripe/Paymob payment sync & tax compliance</p>
         </div>
-        <button className="bg-white hover:bg-zinc-200 text-black text-xs font-medium px-3.5 py-1.5 rounded flex items-center gap-1.5 transition-colors shadow-sm">
+        <button
+          onClick={() => setShowModal(true)}
+          className="bg-white hover:bg-zinc-200 text-black text-xs font-medium px-3.5 py-1.5 rounded flex items-center gap-1.5 transition-colors shadow-sm"
+        >
           <Plus className="w-3.5 h-3.5" />
           <span>Create Invoice</span>
         </button>
@@ -41,14 +83,14 @@ export const FinanceView: React.FC<FinanceViewProps> = ({ currentAgency }) => {
             <span>Collected Revenue</span>
             <DollarSign className="w-3.5 h-3.5 text-emerald-400" />
           </div>
-          <div className="text-xl font-bold font-mono text-zinc-100">${isAlpha ? "15,000.00" : "30,000.00"}</div>
+          <div className="text-xl font-bold font-mono text-zinc-100">${totalRevenue.toLocaleString("en-US", { minimumFractionDigits: 2 })}</div>
         </div>
         <div className="saas-card p-4">
           <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 uppercase tracking-wider mb-2">
             <span>Outstanding Invoices</span>
             <Clock className="w-3.5 h-3.5 text-amber-400" />
           </div>
-          <div className="text-xl font-bold font-mono text-zinc-100">${isAlpha ? "20,000.00" : "$0.00"}</div>
+          <div className="text-xl font-bold font-mono text-zinc-100">${outstanding.toLocaleString("en-US", { minimumFractionDigits: 2 })}</div>
         </div>
         <div className="saas-card p-4">
           <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 uppercase tracking-wider mb-2">
@@ -88,7 +130,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({ currentAgency }) => {
                     className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono ${
                       inv.status === "PAID"
                         ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                        : "bg-red-500/10 text-red-400 border border-red-500/20"
+                        : inv.status === "OVERDUE"
+                        ? "bg-red-500/10 text-red-400 border border-red-500/20"
+                        : "bg-amber-500/10 text-amber-400 border border-amber-500/20"
                     }`}
                   >
                     {inv.status === "PAID" ? <CheckCircle2 className="w-3 h-3" /> : <Clock className="w-3 h-3" />}
@@ -100,6 +144,61 @@ export const FinanceView: React.FC<FinanceViewProps> = ({ currentAgency }) => {
           </tbody>
         </table>
       </div>
+
+      {/* Create Invoice Modal */}
+      {showModal && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[#121215] border border-white/[0.1] rounded-xl p-5 max-w-md w-full space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+              <h3 className="text-xs font-semibold text-zinc-100 font-mono">ISSUE NEW INVOICE</h3>
+              <button onClick={() => setShowModal(false)} className="text-zinc-500 hover:text-zinc-300">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateInvoice} className="space-y-3 text-xs">
+              <div>
+                <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1">Client Name</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Acme E-Commerce"
+                  value={clientName}
+                  onChange={(e) => setClientName(e.target.value)}
+                  className="w-full bg-[#09090b] border border-white/[0.08] rounded p-2 text-zinc-200 outline-none focus:border-zinc-500"
+                />
+              </div>
+
+              <div>
+                <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1">Invoice Amount ($ USD)</label>
+                <input
+                  type="number"
+                  required
+                  value={amountVal}
+                  onChange={(e) => setAmountVal(e.target.value)}
+                  className="w-full bg-[#09090b] border border-white/[0.08] rounded p-2 text-zinc-200 outline-none focus:border-zinc-500 font-mono"
+                />
+              </div>
+
+              <div className="pt-2 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowModal(false)}
+                  className="px-3 py-1.5 rounded text-zinc-400 hover:text-zinc-200 font-mono text-xs"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="bg-white text-black font-medium px-4 py-1.5 rounded text-xs hover:bg-zinc-200 transition-colors shadow-sm"
+                >
+                  Issue Invoice
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
