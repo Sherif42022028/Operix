@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <!-- تدرج لوني يعكس الطابع التقني والذكاء الاصطناعي -->
+    <linearGradient id="operix-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="glow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- خلفية داكنة تناسب واجهات الـ SaaS الحديثة (Bento Grid Style) -->
+  <rect width="32" height="32" rx="8" fill="#09090B" />
+  
+  <!-- إطار خارجي رفيع وجميلي -->
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="url(#glow-grad)" stroke-width="0.8" stroke-opacity="0.6" />
+  
+  <!-- أيقونة تعبر عن حرف O مع رمز الصاروخ والابتكار -->
+  <path d="M16 6C11.5817 6 8 9.58172 8 14C8 18.4183 11.5817 22 16 22C17.8 22 19.45 21.38 20.78 20.35L24.21 23.78C24.6 24.17 25.23 24.17 25.62 23.78C26.01 23.39 26.01 22.76 25.62 22.37L22.19 18.94C23.22 17.61 23.84 15.96 23.84 14.16C23.84 9.58172 20.2183 6 15.8 6H16Z" fill="url(#operix-grad)" />
+  
+  <!-- نقطة مركزية ترمز لنظام الـ AI والـ Multi-Tenant -->
+  <circle cx="16" cy="14" r="3" fill="#09090B" />
+  <circle cx="16" cy="14" r="1.5" fill="#38BDF8" />
+</svg>

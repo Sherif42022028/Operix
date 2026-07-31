@@ -10,7 +10,7 @@
 | :--- | :--- |
 | **اسم المشروع** | **Operix** (Enterprise Agency OS & Multi-Tenant AI Platform) |
 | **رابط المستودع البرمجي (GitHub)** | [https://github.com/Sherif42022028/Operix](https://github.com/Sherif42022028/Operix) *(فرع `main` النشط)* |
-| **رابط المعاينة الحية (Live Demo)** | `http://localhost:3000` *(أو بيئة الإنتاج على Vercel)* |
+| **رابط المعاينة الحية (Live Demo)** | `https://operix-alpha.vercel.app/` *(أو بيئة الإنتاج على Vercel)* |
 | **بيئة الخدمة الذكية (AI Backend)** | `http://localhost:8000` *(Python FastAPI Engine)* |
 
 ### 🔍 الملخص التنفيذي (Project Executive Summary)

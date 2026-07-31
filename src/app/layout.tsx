@@ -15,6 +15,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Agency OS | Command Center",
   description: "Enterprise multi-tenant SaaS operating system powered by Vanna.ai, LlamaIndex, and CrewAI",
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
