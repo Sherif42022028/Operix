@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Sidebar } from "@/components/Sidebar";
 import { CommandBar } from "@/components/CommandBar";
 import { DashboardStats } from "@/components/DashboardStats";
@@ -10,6 +10,8 @@ import { ProjectsTable } from "@/components/ProjectsTable";
 import { AgentControlPanel } from "@/components/AgentControlPanel";
 import { FinanceView } from "@/components/FinanceView";
 import { TranscriptsView } from "@/components/TranscriptsView";
+import { CommandPalette } from "@/components/CommandPalette";
+import { ToastContainer, ToastItem } from "@/components/Toast";
 import { Agency } from "@/types";
 
 const mockAgencies: Agency[] = [
@@ -31,17 +33,51 @@ export default function Home() {
   const [currentAgency, setCurrentAgency] = useState<Agency>(mockAgencies[0]);
   const [activeTab, setActiveTab] = useState("dashboard");
 
+  // Command Palette State
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+
+  // Toast System State
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+
+  const addToast = useCallback(
+    (message: string, type: "success" | "info" | "warning" | "error" = "info") => {
+      const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`;
+      setToasts((prev) => [...prev, { id, message, type }]);
+    },
+    []
+  );
+
+  const dismissToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  // Global Keyboard Listener for ⌘K / Ctrl+K
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const handleNewProposal = () => {
-    alert(`✨ Opened new proposal draft for ${currentAgency.name}`);
+    addToast(`✨ Opened proposal draft generator for ${currentAgency.name}`, "info");
   };
 
   return (
-    <div className="flex min-h-screen bg-[#09090b] selection:bg-zinc-800 selection:text-zinc-100 font-sans">
+    <div className="flex min-h-screen bg-[#09090b] selection:bg-zinc-800 selection:text-zinc-100 font-sans relative">
       {/* 1. Left Sidebar Navigation */}
       <Sidebar
         currentAgency={currentAgency}
         agencies={mockAgencies}
-        onAgencyChange={setCurrentAgency}
+        onAgencyChange={(agency) => {
+          setCurrentAgency(agency);
+          addToast(`Active workspace: ${agency.name}`, "info");
+        }}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
       />
@@ -49,7 +85,12 @@ export default function Home() {
       {/* Main Workspace Container */}
       <main className="flex-1 ml-60 p-6 max-w-7xl mx-auto w-full space-y-6">
         {/* 2. Command Center Header */}
-        <CommandBar currentAgency={currentAgency} onNewProposal={handleNewProposal} />
+        <CommandBar
+          currentAgency={currentAgency}
+          onNewProposal={handleNewProposal}
+          onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+          onShowToast={addToast}
+        />
 
         {/* 3. Dynamic Tabbed Views */}
         {activeTab === "dashboard" && (
@@ -75,7 +116,7 @@ export default function Home() {
 
         {activeTab === "crm" && (
           <div className="space-y-6">
-            <CrmPipeline currentAgency={currentAgency} />
+            <CrmPipeline currentAgency={currentAgency} onShowToast={addToast} />
           </div>
         )}
 
@@ -103,6 +144,26 @@ export default function Home() {
           </div>
         )}
       </main>
+
+      {/* Global ⌘K Command Palette Modal */}
+      <CommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        onSelectTab={(tab) => {
+          setActiveTab(tab);
+          addToast(`Navigated to ${tab.toUpperCase()}`, "info");
+        }}
+        onSelectAgency={(agency) => {
+          setCurrentAgency(agency);
+        }}
+        agencies={mockAgencies}
+        currentAgency={currentAgency}
+        onNewProposal={handleNewProposal}
+        onShowToast={addToast}
+      />
+
+      {/* Micro-Toast Notification Container */}
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

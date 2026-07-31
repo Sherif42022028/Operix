@@ -46,9 +46,11 @@ export const AiCopilotConsole: React.FC<AiCopilotConsoleProps> = ({ currentAgenc
     setLoading(true);
     setCopied(false);
 
+    const baseUrl = process.env.NEXT_PUBLIC_AI_SERVICE_URL || "http://localhost:8000";
+
     if (mode === "text2sql") {
       try {
-        const res = await fetch("http://localhost:8000/api/v1/copilot/text2sql", {
+        const res = await fetch(`${baseUrl}/api/v1/copilot/text2sql`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question, agency_id: currentAgency.id }),
@@ -78,7 +80,7 @@ export const AiCopilotConsole: React.FC<AiCopilotConsoleProps> = ({ currentAgenc
     } else {
       // RAG Document Search Mode
       try {
-        const res = await fetch("http://localhost:8000/api/v1/copilot/rag", {
+        const res = await fetch(`${baseUrl}/api/v1/copilot/rag`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ query: question, agency_id: currentAgency.id, user_role: "OWNER" }),

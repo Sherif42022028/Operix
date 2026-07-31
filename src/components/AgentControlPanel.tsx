@@ -16,8 +16,9 @@ export const AgentControlPanel: React.FC<AgentControlPanelProps> = ({ currentAge
   } | null>(null);
 
   const runPmAudit = async () => {
+    const baseUrl = process.env.NEXT_PUBLIC_AI_SERVICE_URL || "http://localhost:8000";
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/agents/pm-alert?agency_id=${currentAgency.id}`);
+      const res = await fetch(`${baseUrl}/api/v1/agents/pm-alert?agency_id=${currentAgency.id}`);
       const data = await res.json();
       const alertItem = data.alerts_generated[0];
       setPmAuditResult(`[AI PM Audit]: Risk identified on '${alertItem?.project_name || "Acme Redesign"}'. Reason: Actual work (22h) exceeded estimate (16h). Recommended action: ${alertItem?.recommended_action || "Schedule client alignment meeting for 5-day extension."}`);
@@ -27,8 +28,9 @@ export const AgentControlPanel: React.FC<AgentControlPanelProps> = ({ currentAge
   };
 
   const runSalesPackageAnalyzer = async () => {
+    const baseUrl = process.env.NEXT_PUBLIC_AI_SERVICE_URL || "http://localhost:8000";
     try {
-      const res = await fetch("http://localhost:8000/api/v1/agents/proposal", {
+      const res = await fetch(`${baseUrl}/api/v1/agents/proposal`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

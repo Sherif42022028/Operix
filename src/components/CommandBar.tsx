@@ -7,9 +7,16 @@ import { Agency } from "@/types";
 interface CommandBarProps {
   currentAgency: Agency;
   onNewProposal?: () => void;
+  onOpenCommandPalette?: () => void;
+  onShowToast?: (message: string, type?: "success" | "info" | "warning" | "error") => void;
 }
 
-export const CommandBar: React.FC<CommandBarProps> = ({ currentAgency }) => {
+export const CommandBar: React.FC<CommandBarProps> = ({
+  currentAgency,
+  onNewProposal,
+  onOpenCommandPalette,
+  onShowToast,
+}) => {
   const [showProposalModal, setShowProposalModal] = useState(false);
   const [leadName, setLeadName] = useState("");
   const [company, setCompany] = useState("");
@@ -25,8 +32,10 @@ export const CommandBar: React.FC<CommandBarProps> = ({ currentAgency }) => {
     setGenerating(true);
     setGeneratedProposal(null);
 
+    const baseUrl = process.env.NEXT_PUBLIC_AI_SERVICE_URL || "http://localhost:8000";
+
     try {
-      const res = await fetch("http://localhost:8000/api/v1/agents/proposal", {
+      const res = await fetch(`${baseUrl}/api/v1/agents/proposal`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -41,12 +50,22 @@ export const CommandBar: React.FC<CommandBarProps> = ({ currentAgency }) => {
       if (!res.ok) throw new Error("Proposal generation failed");
       const data = await res.json();
       setGeneratedProposal(data.generated_proposal_markdown);
+      if (onShowToast) onShowToast(`AI Proposal generated for ${company}!`, "success");
     } catch {
       setGeneratedProposal(
         `# Proposal for ${company} (${leadName})\n\n**Tier**: SCALE TIER ($${budget} USD)\n\nExecutive Summary: Implementation of dedicated Next.js App Router workspace, Vanna Text-to-SQL DB integration, and multi-tenant security RLS audit.`
       );
+      if (onShowToast) onShowToast(`Generated offline fallback proposal for ${company}`, "info");
     } finally {
       setGenerating(false);
+    }
+  };
+
+  const handleOpenProposal = () => {
+    if (onNewProposal) {
+      onNewProposal();
+    } else {
+      setShowProposalModal(true);
     }
   };
 
@@ -61,16 +80,21 @@ export const CommandBar: React.FC<CommandBarProps> = ({ currentAgency }) => {
         </div>
 
         <div className="flex items-center gap-3">
-          {/* Search Bar */}
-          <div className="relative w-64">
-            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2.5 opacity-60" />
+          {/* Search Bar / ⌘K Trigger */}
+          <div
+            onClick={onOpenCommandPalette}
+            className="relative w-64 cursor-pointer group"
+          >
+            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2.5 opacity-60 group-hover:text-zinc-300 transition-colors" />
             <input
               type="text"
+              readOnly
               placeholder="Search workspace..."
-              className="w-full bg-[#121215] text-xs text-zinc-200 border border-white/[0.06] rounded-md pl-8 pr-12 py-1.5 outline-none focus:border-zinc-700 transition-colors font-sans"
+              onClick={onOpenCommandPalette}
+              className="w-full bg-[#121215] text-xs text-zinc-200 border border-white/[0.06] rounded-md pl-8 pr-12 py-1.5 outline-none group-hover:border-zinc-600 transition-colors font-sans cursor-pointer"
             />
             <div className="absolute right-2 top-1.5">
-              <span className="kbd-badge">⌘K</span>
+              <span className="kbd-badge group-hover:border-white/20 transition-colors">⌘K</span>
             </div>
           </div>
 
