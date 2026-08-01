@@ -51,6 +51,20 @@ export default function Home() {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
+  // Dynamic Document Title based on Active Tab
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      dashboard: "Agency OS | Overview & Command Center",
+      copilot: "Agency OS | AI Copilot (Text-to-SQL & RAG)",
+      crm: "Agency OS | CRM Pipeline & Lead Flow",
+      projects: "Agency OS | Projects & Time Tracking",
+      finance: "Agency OS | Financial Analytics & Invoicing",
+      transcripts: "Agency OS | AI Transcripts & Meeting RAG",
+      agents: "Agency OS | Autonomous AI Agents",
+    };
+    document.title = titles[activeTab] || "Agency OS | Command Center";
+  }, [activeTab]);
+
   // Global Keyboard Listener for ⌘K / Ctrl+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -83,7 +97,7 @@ export default function Home() {
       />
 
       {/* Main Workspace Container */}
-      <main className="flex-1 ml-60 p-6 max-w-7xl mx-auto w-full space-y-6">
+      <main className="flex-1 ml-0 md:ml-60 pt-16 md:pt-6 p-4 md:p-6 max-w-7xl mx-auto w-full space-y-6 min-w-0">
         {/* 2. Command Center Header */}
         <CommandBar
           currentAgency={currentAgency}
@@ -96,11 +110,11 @@ export default function Home() {
         {activeTab === "dashboard" && (
           <div className="space-y-6">
             <DashboardStats currentAgency={currentAgency} />
-            <div className="grid grid-cols-3 gap-6">
-              <div className="col-span-2">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2">
                 <ProjectsTable currentAgency={currentAgency} />
               </div>
-              <div className="col-span-1">
+              <div className="lg:col-span-1">
                 <AgentControlPanel currentAgency={currentAgency} />
               </div>
             </div>
